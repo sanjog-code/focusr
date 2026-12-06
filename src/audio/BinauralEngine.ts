@@ -7,6 +7,7 @@ export const BinauralEngine = {
     panR: null as StereoPannerNode | null,
     gain: null as GainNode | null,
     activeType: 'off',
+    volume: 0.4,
 
     freqs: {
         alpha: 10,
@@ -28,6 +29,18 @@ export const BinauralEngine = {
         });
     },
 
+    setVolume(vol: number): void {
+        this.volume = Math.max(0, Math.min(1, vol));
+        if (this.gain) {
+            const ctx = AudioMaster.getCtx();
+            if (ctx) {
+                const target = Math.max(0.0001, this.volume * 0.15);
+                this.gain.gain.setValueAtTime(Math.max(0.0001, this.gain.gain.value), ctx.currentTime);
+                this.gain.gain.exponentialRampToValueAtTime(target, ctx.currentTime + 0.3);
+            }
+        }
+    },
+
     setFrequency(type: string): void {
         if (this.activeType === type) {
             this.stop();
@@ -42,7 +55,7 @@ export const BinauralEngine = {
             return;
         }
 
-        this.stop();
+        this.stopImmediate();
         const ctx = AudioMaster.getCtx();
         if (!ctx) return;
 
@@ -51,8 +64,9 @@ export const BinauralEngine = {
         const rightFreq = base + beat;
 
         this.gain = ctx.createGain();
-        this.gain.gain.setValueAtTime(0.001, ctx.currentTime);
-        this.gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 1.2);
+        const targetVol = Math.max(0.0001, this.volume * 0.15);
+        this.gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        this.gain.gain.exponentialRampToValueAtTime(targetVol, ctx.currentTime + 1.5);
 
         this.oscL = ctx.createOscillator();
         this.oscR = ctx.createOscillator();
@@ -83,25 +97,41 @@ export const BinauralEngine = {
         this.activeType = type;
     },
 
+    stopImmediate(): void {
+        try {
+            if (this.oscL) { this.oscL.stop(); this.oscL.disconnect(); }
+            if (this.oscR) { this.oscR.stop(); this.oscR.disconnect(); }
+        } catch {}
+        this.oscL = null;
+        this.oscR = null;
+        this.gain = null;
+    },
+
     stop(): void {
-        if (this.gain) {
+        const curGain = this.gain;
+        const curOscL = this.oscL;
+        const curOscR = this.oscR;
+        this.gain = null;
+        this.oscL = null;
+        this.oscR = null;
+        this.activeType = 'off';
+
+        if (curGain) {
             try {
                 const ctx = AudioMaster.getCtx();
                 if (ctx) {
-                    this.gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+                    const now = ctx.currentTime;
+                    curGain.gain.setValueAtTime(Math.max(0.0001, curGain.gain.value), now);
+                    curGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
                 }
             } catch {}
         }
         setTimeout(() => {
             try {
-                if (this.oscL) { this.oscL.stop(); this.oscL.disconnect(); }
-                if (this.oscR) { this.oscR.stop(); this.oscR.disconnect(); }
+                if (curOscL) { curOscL.stop(); curOscL.disconnect(); }
+                if (curOscR) { curOscR.stop(); curOscR.disconnect(); }
             } catch {}
-            this.oscL = null;
-            this.oscR = null;
-            this.gain = null;
-        }, 450);
-        this.activeType = 'off';
+        }, 1550);
     }
 };
 

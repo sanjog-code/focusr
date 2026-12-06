@@ -103,10 +103,17 @@ export const CosmoCompanion = {
             }
         }) as EventListener);
 
-        this.actor?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.doWheelie();
-        });
+        if (this.actor && !(this.actor as any)._listenerBound) {
+            (this.actor as any)._listenerBound = true;
+            this.actor.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if ((window as any).Cosmo && typeof (window as any).Cosmo.doTrick === 'function') {
+                    (window as any).Cosmo.doTrick();
+                } else {
+                    this.doWheelie();
+                }
+            });
+        }
 
         if (this.enabled) {
             this.startLoop();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'focusr-cache-v11-perf-instant';
+const CACHE_NAME = 'focusr-cache-v12-swr';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -34,6 +34,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
+    const reqUrl = new URL(event.request.url);
+    if (reqUrl.pathname.startsWith('/src/') || reqUrl.pathname.startsWith('/@') || reqUrl.pathname.startsWith('/node_modules/')) {
+        return;
+    }
 
     // Fast Network-First with 1500ms timeout race for HTML/navigation requests
     if (event.request.mode === 'navigate' || (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html'))) {
@@ -54,20 +58,19 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Cache-first with background revalidation for static assets
+    // Stale-while-revalidate for static assets
     event.respondWith(
         caches.match(event.request).then((cached) => {
-            if (cached) return cached;
-            return fetch(event.request).then((response) => {
-                if (!response || response.status !== 200 || response.type !== 'basic') {
-                    return response;
+            const networkFetch = fetch(event.request).then((response) => {
+                if (response && response.status === 200 && response.type === 'basic') {
+                    const responseToCache = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => {
+                        cache.put(event.request, responseToCache);
+                    });
                 }
-                const responseToCache = response.clone();
-                caches.open(CACHE_NAME).then((cache) => {
-                    cache.put(event.request, responseToCache);
-                });
                 return response;
-            });
+            }).catch(() => cached);
+            return cached || networkFetch;
         })
     );
 });
