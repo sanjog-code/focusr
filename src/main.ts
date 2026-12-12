@@ -8,14 +8,23 @@ import { LocalDataManager } from './storage/LocalDataManager';
 import { FocusrMediaDB } from './storage/FocusrMediaDB';
 import { ZenMode } from './ui/ZenMode';
 import { Modals } from './ui/Modals';
-import { CosmoCompanion } from './canvas/CosmoCompanion';
-import * as THREE from 'three';
+import { CURATED_THEMES } from './data/themes';
 
-console.log('🚀 Focusr 2.0 Studio initialized with modular architecture');
+let threePromise: Promise<any> | null = null;
+function loadThreeJS(): Promise<any> {
+    if ((window as any).THREE) return Promise.resolve((window as any).THREE);
+    if (!threePromise) {
+        threePromise = import('three').then((THREE) => {
+            (window as any).THREE = THREE;
+            return THREE;
+        });
+    }
+    return threePromise;
+}
 
-// Expose singletons cleanly to window for backward compatibility and interop
 if (typeof window !== 'undefined') {
-    (window as any).THREE = THREE;
+    (window as any).CURATED_THEMES = CURATED_THEMES;
+    (window as any).loadThreeJS = loadThreeJS;
     (window as any).AudioMaster = AudioMaster;
     (window as any).BinauralEngine = BinauralEngine;
     (window as any).TimerHeartbeat = TimerHeartbeat;
@@ -26,12 +35,6 @@ if (typeof window !== 'undefined') {
     (window as any).FocusrMediaDB = FocusrMediaDB;
     (window as any).ZenMode = ZenMode;
     (window as any).Modals = Modals;
-    if (!(window as any).Cosmo) {
-        (window as any).Cosmo = CosmoCompanion;
-    }
-    if (!(window as any).Cosmor) {
-        (window as any).Cosmor = CosmoCompanion;
-    }
     (window as any).soundClick = soundClick;
     (window as any).soundComplete = soundComplete;
     (window as any).soundWaterDrop = soundWaterDrop;
@@ -39,18 +42,9 @@ if (typeof window !== 'undefined') {
     (window as any).playLoudWakeupAlarm = playLoudWakeupAlarm;
 }
 
-// Bootstrap modern modules upon DOM readiness
 document.addEventListener('DOMContentLoaded', () => {
     LiveWallpaperManager.init();
     ZenMode.init();
     Modals.init();
     BinauralEngine.init();
-
-    // Connect Cosmo Companion if stage exists and not already initialized
-    if (document.getElementById('cosmo-canvas')) {
-        const c = (window as any).Cosmo || CosmoCompanion;
-        if (c && typeof c.init === 'function' && !c.renderer) {
-            c.init();
-        }
-    }
 });

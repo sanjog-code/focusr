@@ -1,12 +1,11 @@
-const CACHE_NAME = 'focusr-cache-v12-swr';
+const CACHE_NAME = 'focusr-cache-v13-curated';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
     '/manifest.json',
-    '/assets/three.min.js',
-    '/backgrounds/zen-mist.jpg',
-    '/backgrounds/deep-forest.jpg',
-    '/backgrounds/nordic-aurora.jpg'
+    '/backgrounds/zen-mist.webp',
+    '/backgrounds/deep-forest.webp',
+    '/backgrounds/nordic-aurora.webp'
 ];
 
 self.addEventListener('install', (event) => {
