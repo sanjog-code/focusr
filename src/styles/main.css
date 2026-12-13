@@ -1730,7 +1730,7 @@ body.oled-true-black .glass {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.85rem;
 }
-@media (max-width: 640px) {
+@media (max-width: 620px) {
     .clock-faces-grid { grid-template-columns: 1fr; }
 }
 .clock-face-card {
@@ -2432,7 +2432,7 @@ body.oled-true-black .glass {
 .atelier-market-banner-text span {
     font-size: 0.8rem; color: var(--text-dim);
 }
-@media (max-width: 640px) {
+@media (max-width: 620px) {
     .wallpaper-marketplace-modal { padding: 1.25rem; }
     .market-wallpapers-grid { grid-template-columns: 1fr; }
     .atelier-marketplace-banner { flex-direction: column; align-items: flex-start; }
@@ -3888,8 +3888,8 @@ button, a, input, select, textarea, .cat-chip, .mode-card, .picker-btn, .adj-btn
     .market-wallpapers-grid { grid-template-columns: 1fr; gap: 0.85rem; }
 }
 
-/* Mobile Smartphones (<= 640px) */
-@media (max-width: 640px) {
+/* Mobile Smartphones (<= 620px) */
+@media (max-width: 620px) {
     /* ── Screen & Dynamic Viewport Safe Areas ── */
     .screen {
         padding: max(1rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-left)) max(3.5rem, calc(env(safe-area-inset-bottom) + 2rem)) max(0.75rem, env(safe-area-inset-right));
@@ -4366,31 +4366,13 @@ button, a, input, select, textarea, .cat-chip, .mode-card, .picker-btn, .adj-btn
     }
 }
 
-/* Compact Smartphones (<= 480px): balanced 2x2 stats & crisp headers */
+/* Compact modal spacing on narrow viewports (<= 480px) */
 @media (max-width: 480px) {
-    .quick-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 0.75rem 0.5rem !important;
-        padding: 0.85rem 0.75rem !important;
-    }
-    .home-title {
-        font-size: 1.4rem;
-    }
     .login-modal-header {
         padding: 1.1rem 1rem 0.8rem;
     }
     .login-modal-body {
         padding: 1rem;
-    }
-}
-
-/* Ultra-Narrow Mobile Devices (<= 350px) */
-@media (max-width: 350px) {
-    .home-title {
-        font-size: 1.25rem;
-    }
-    .btn-menu-trigger span {
-        font-size: 0.72rem;
     }
 }
 
@@ -5787,33 +5769,26 @@ html, body, #app, .screen {
     }
 }
 
-/* 4. Unified Tablet & Mid-Viewport Architecture (641px – 1024px) */
+/* 4. Unified Tablet & Mid-Viewport Architecture (621px – 1024px) */
 @media (max-width: 1024px) {
     .cosmo-stage, #cosmo-stage {
         display: none !important;
     }
 }
 
-@media (min-width: 641px) and (max-width: 1024px) {
+@media (min-width: 621px) and (max-width: 1024px) {
     #s-setup, #s-analytics {
         padding-top: max(4.25rem, calc(env(safe-area-inset-top) + 3.5rem)) !important;
     }
-    .home-header, .mode-grid, .home-atelier-grid, .quick-stats, .activity-matrix-card, .debrief-sheet, .analytics-scroll {
+    .debrief-sheet, .analytics-scroll {
         width: 100% !important;
         max-width: min(var(--shell-max), 100%) !important;
         margin-inline: auto !important;
     }
-    .mode-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 0.85rem !important;
-    }
-    .home-atelier-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
     .modal, .theme-modal, .support-modal, .login-modal, .wallpaper-marketplace-modal {
         width: min(680px, 94vw) !important;
         max-width: min(680px, 94vw) !important;
-        border-radius: 22px !important;
+        border-radius: 18px !important;
     }
 }
 
@@ -6958,7 +6933,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .screen {
     container-type: inline-size;
     container-name: viewport-shell;
-    padding: max(0.75rem, env(safe-area-inset-top)) clamp(0.65rem, 2.5vw, 1.75rem) max(1.25rem, env(safe-area-inset-bottom)) !important;
+    padding: max(0.75rem, env(safe-area-inset-top)) clamp(1rem, 3.6vw, 2.75rem) max(1.25rem, env(safe-area-inset-bottom)) !important;
 }
 .home-header,
 .mode-grid,
@@ -6966,37 +6941,66 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .quick-stats,
 .activity-matrix-card {
     width: 100% !important;
-    max-width: min(740px, 100%) !important;
+    max-width: min(860px, 100%) !important;
     margin-inline: auto !important;
     min-width: 0;
+}
+@keyframes focusrSurfaceEnter {
+    from {
+        opacity: 0.58;
+        transform: translateY(7px) scale(0.992);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #s-home,
+    .home-header,
+    .mode-grid,
+    .quick-stats,
+    .home-atelier-grid,
+    .activity-matrix-card,
+    .tablet-studio-card,
+    .mobile-hub-card {
+        transition:
+            max-width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+            padding 180ms cubic-bezier(0.22, 1, 0.36, 1),
+            gap 180ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-radius 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .home-atelier-grid {
+        animation: focusrSurfaceEnter 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
 }
 .home-header {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     flex-wrap: nowrap !important;
-    gap: clamp(0.35rem, 1.5cqi, 0.85rem) !important;
+    gap: clamp(0.35rem, 0.15rem + 1vw, 0.85rem) !important;
     margin-bottom: clamp(0.55rem, 2.2dvh, 1.25rem) !important;
 }
 .home-title {
-    font-size: clamp(1.35rem, 4.2cqi, 2.1rem) !important;
+    font-size: clamp(1.32rem, 1.05rem + 0.9vw, 2.1rem) !important;
     letter-spacing: -0.03em !important;
 }
 .home-actions {
-    gap: clamp(0.3rem, 1.2cqi, 0.6rem) !important;
+    gap: clamp(0.3rem, 0.15rem + 0.5vw, 0.6rem) !important;
     flex-shrink: 0;
 }
 .btn-menu-trigger {
     min-height: 38px !important;
-    padding: clamp(0.32rem, 1cqi, 0.45rem) clamp(0.55rem, 1.6cqi, 0.78rem) !important;
+    padding: clamp(0.32rem, 0.22rem + 0.3vw, 0.45rem) clamp(0.55rem, 0.42rem + 0.45vw, 0.78rem) !important;
 }
 .spatial-action-island {
     padding: 0.22rem !important;
     gap: 0.22rem !important;
 }
 .spatial-action-island .btn-icon {
-    width: clamp(34px, 5cqi, 38px) !important;
-    height: clamp(34px, 5cqi, 38px) !important;
+    width: clamp(34px, 30px + 0.8vw, 38px) !important;
+    height: clamp(34px, 30px + 0.8vw, 38px) !important;
     min-width: 34px !important;
     min-height: 34px !important;
 }
@@ -7005,7 +7009,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .mode-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: clamp(0.4rem, 1.5cqi, 0.85rem) !important;
+    gap: clamp(0.45rem, 0.25rem + 0.55vw, 0.85rem) !important;
     margin-bottom: clamp(0.5rem, 1.5dvh, 1rem) !important;
 }
 .mode-card {
@@ -7015,22 +7019,22 @@ html, body { max-width: 100%; overflow-x: hidden; }
     justify-content: center !important;
     text-align: center !important;
     min-height: 0 !important;
-    padding: clamp(0.52rem, 1.6cqi, 1.1rem) clamp(0.32rem, 1.2cqi, 0.95rem) !important;
-    gap: clamp(0.22rem, 0.8cqi, 0.5rem) !important;
+    padding: clamp(0.55rem, 0.3rem + 0.7vw, 1.1rem) clamp(0.35rem, 0.2rem + 0.6vw, 0.95rem) !important;
+    gap: clamp(0.22rem, 0.12rem + 0.35vw, 0.5rem) !important;
 }
 .mode-card .mode-icon {
-    width: clamp(26px, 4.2cqi, 34px) !important;
-    height: clamp(26px, 4.2cqi, 34px) !important;
+    width: clamp(26px, 20px + 1vw, 36px) !important;
+    height: clamp(26px, 20px + 1vw, 36px) !important;
     margin: 0 !important;
     border-radius: 8px !important;
 }
 .mode-card h2 {
-    font-size: clamp(0.78rem, 2.1cqi, 0.96rem) !important;
+    font-size: clamp(0.78rem, 0.62rem + 0.32vw, 0.98rem) !important;
     margin: 0 !important;
     white-space: nowrap;
 }
 .mode-card p {
-    font-size: clamp(0.65rem, 1.6cqi, 0.75rem) !important;
+    font-size: clamp(0.65rem, 0.55rem + 0.2vw, 0.76rem) !important;
     margin: 0 !important;
     white-space: nowrap;
 }
@@ -7039,23 +7043,23 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .home-atelier-grid {
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)) !important;
-    gap: clamp(0.5rem, 1.6cqi, 0.85rem) !important;
+    gap: clamp(0.5rem, 0.25rem + 0.6vw, 0.85rem) !important;
     margin-bottom: clamp(0.5rem, 1.5dvh, 0.85rem) !important;
 }
 .home-atelier-grid .category-card,
 .home-atelier-grid .daily-target-card {
-    padding: clamp(0.65rem, 1.8cqi, 1.12rem) clamp(0.75rem, 2cqi, 1.22rem) !important;
+    padding: clamp(0.68rem, 0.45rem + 0.6vw, 1.15rem) clamp(0.78rem, 0.5rem + 0.65vw, 1.25rem) !important;
     gap: 0.45rem !important;
 }
 
 /* Sleek compact category tiles — stops giant square button stacks from hiding the wallpaper */
 #category-chips-home {
-    gap: clamp(0.3rem, 1cqi, 0.42rem) !important;
+    gap: clamp(0.3rem, 0.2rem + 0.25vw, 0.42rem) !important;
 }
 #category-chips-home .cat-chip {
     min-height: 31px !important;
     padding: 0.28rem 0.62rem !important;
-    font-size: clamp(0.72rem, 1.8cqi, 0.78rem) !important;
+    font-size: clamp(0.72rem, 0.64rem + 0.15vw, 0.78rem) !important;
     flex: 0 1 auto !important;
     white-space: nowrap;
 }
@@ -7069,36 +7073,296 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .quick-stats {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    padding: clamp(0.52rem, 1.5cqi, 1.05rem) clamp(0.35rem, 1.2cqi, 0.85rem) !important;
-    gap: clamp(0.2rem, 1.2cqi, 1.25rem) !important;
+    padding: clamp(0.55rem, 0.35rem + 0.5vw, 1.05rem) clamp(0.35rem, 0.2rem + 0.5vw, 0.85rem) !important;
+    gap: clamp(0.2rem, 0.1rem + 0.8vw, 1.25rem) !important;
     margin-bottom: clamp(0.5rem, 1.5dvh, 0.9rem) !important;
 }
 .stat-value {
-    font-size: clamp(1.08rem, 3.6cqi, 1.85rem) !important;
+    font-size: clamp(1.08rem, 0.82rem + 0.85vw, 1.85rem) !important;
 }
 .stat-label {
-    font-size: clamp(0.62rem, 1.4cqi, 0.74rem) !important;
+    font-size: clamp(0.62rem, 0.54rem + 0.14vw, 0.74rem) !important;
 }
 
 /* Compact 52-week matrix & footer */
 .activity-matrix-card {
-    padding: clamp(0.62rem, 1.7cqi, 1.12rem) clamp(0.75rem, 2cqi, 1.22rem) !important;
+    padding: clamp(0.65rem, 0.42rem + 0.6vw, 1.12rem) clamp(0.75rem, 0.5rem + 0.65vw, 1.22rem) !important;
     margin-bottom: clamp(0.45rem, 1.2dvh, 0.8rem) !important;
 }
 .home-signature-footer {
     margin-top: clamp(0.45rem, 1.4dvh, 1.1rem) !important;
     padding-bottom: 0.5rem !important;
-    font-size: clamp(0.7rem, 1.6cqi, 0.78rem) !important;
+    font-size: clamp(0.7rem, 0.64rem + 0.12vw, 0.78rem) !important;
 }
 
-/* Desktop default: hide Option-A compact mobile widget */
-.mobile-hub-card {
+/* Desktop & Mobile default: hide Option-A compact mobile widget & Tablet Split Studio panel */
+.mobile-hub-card,
+.tablet-studio-card {
     display: none !important;
 }
 
-/* Mobile Android Launcher + Option-A Unified Compact Widget (<= 620px container width):
-   Floating typographic HUD stats, ONE compact 336px frosted widget tile, 3 Android squircle icons, open sky wallpaper */
-@container viewport-shell (max-width: 620px) {
+/* ════════════════════════════════════════════════════════════════
+   TABLET SPLIT STUDIO — LAYOUT 2: SCENIC BOTTOM-ANCHORED DECK (40 / 60)
+   Container: 621px–1024px (works smoothly in both landscape & portrait)
+   ════════════════════════════════════════════════════════════════ */
+@media (min-width: 621px) and (max-width: 1024px) {
+    #s-home {
+        display: grid !important;
+        grid-template-columns: minmax(0, 40fr) minmax(0, 60fr) !important;
+        grid-template-rows: auto minmax(1.25rem, 1fr) auto auto auto !important;
+        column-gap: clamp(0.68rem, 0.12rem + 1.55vw, 1.3rem) !important;
+        row-gap: clamp(0.48rem, 0.25rem + 0.55vw, 0.72rem) !important;
+        align-items: stretch !important;
+        min-height: 100dvh;
+        padding-inline: max(clamp(1rem, 3.6vw, 2.75rem), calc((100vw - 860px) / 2)) !important;
+    }
+    #s-home > .home-header {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        max-width: min(860px, 100%) !important;
+        margin-bottom: 0 !important;
+        align-self: start;
+    }
+    #s-home > .home-atelier-grid,
+    #s-home > #activity-matrix-card,
+    #s-home > #mobile-hub-card {
+        display: none !important;
+    }
+    /* Left column (40%): 3 slim horizontal mode strips above compact frosted stats bar */
+    #s-home > .mode-grid {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: clamp(0.4rem, 0.2rem + 0.45vw, 0.58rem) !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        align-self: start;
+    }
+    #s-home .mode-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        padding: clamp(0.38rem, 0.18rem + 0.5vw, 0.58rem) clamp(0.55rem, 0.28rem + 0.72vw, 0.88rem) !important;
+        gap: clamp(0.45rem, 0.2rem + 0.65vw, 0.74rem) !important;
+        min-height: clamp(44px, 34px + 1.8vw, 54px) !important;
+        border-radius: clamp(10px, 7px + 0.55vw, 13px) !important;
+    }
+    #s-home .mode-card .mode-icon {
+        width: clamp(26px, 18px + 1.4vw, 34px) !important;
+        height: clamp(26px, 18px + 1.4vw, 34px) !important;
+        margin: 0 !important;
+        border-radius: clamp(7px, 5px + 0.35vw, 10px) !important;
+        flex-shrink: 0;
+    }
+    #s-home .mode-card .mode-content {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: clamp(0.25rem, 0.12rem + 0.3vw, 0.45rem) !important;
+        width: 100% !important;
+        min-width: 0;
+    }
+    #s-home .mode-card h2 {
+        font-size: clamp(0.78rem, 0.54rem + 0.45vw, 1rem) !important;
+        margin: 0 !important;
+    }
+    #s-home .mode-card p {
+        font-size: clamp(0.62rem, 0.46rem + 0.28vw, 0.76rem) !important;
+        color: rgba(248, 250, 252, 0.78) !important;
+        margin: 0 !important;
+    }
+    #s-home > .quick-stats {
+        grid-column: 1;
+        grid-row: 4;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: clamp(0.52rem, 0.3rem + 0.48vw, 0.74rem) clamp(0.26rem, 0.14rem + 0.28vw, 0.42rem) !important;
+        gap: clamp(0.15rem, 0.08rem + 0.2vw, 0.28rem) !important;
+        border-radius: clamp(11px, 8px + 0.5vw, 14px) !important;
+        align-self: stretch;
+    }
+    #s-home > .quick-stats .stat-value {
+        font-size: clamp(0.95rem, 0.56rem + 0.75vw, 1.32rem) !important;
+    }
+    #s-home > .quick-stats .stat-label {
+        font-size: clamp(0.54rem, 0.42rem + 0.23vw, 0.68rem) !important;
+        letter-spacing: 0.03em !important;
+    }
+
+    /* Right column (60%): Tabbed Studio Container + Glowing Dynamic Energy Bar */
+    .tablet-studio-card {
+        grid-column: 2;
+        grid-row: 3 / span 2;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: clamp(0.55rem, 0.3rem + 0.6vw, 0.85rem);
+        width: 100%;
+        padding: clamp(0.72rem, 0.42rem + 0.65vw, 0.98rem) clamp(0.82rem, 0.45rem + 0.8vw, 1.18rem) !important;
+        border-radius: clamp(13px, 10px + 0.55vw, 17px) !important;
+        min-width: 0;
+        animation: focusrSurfaceEnter 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tablet-studio-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(0.32rem, 0.16rem + 0.45vw, 0.65rem);
+        padding-bottom: clamp(0.4rem, 0.25rem + 0.35vw, 0.55rem);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tablet-studio-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: clamp(0.22rem, 0.1rem + 0.25vw, 0.36rem);
+        min-width: 0;
+    }
+    .tablet-tab-btn {
+        padding: clamp(0.26rem, 0.16rem + 0.26vw, 0.36rem) clamp(0.48rem, 0.22rem + 0.68vw, 0.8rem);
+        border-radius: 9px;
+        border: none;
+        background: transparent;
+        color: rgba(248, 250, 252, 0.78);
+        font-family: var(--font);
+        font-size: clamp(0.69rem, 0.55rem + 0.25vw, 0.81rem);
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.18s ease, color 0.18s ease;
+    }
+    .tablet-tab-btn:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+    }
+    .tablet-tab-btn.active {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .tablet-set-goal-link {
+        background: none;
+        border: none;
+        padding: 0.22rem clamp(0.2rem, 0.1rem + 0.25vw, 0.35rem);
+        color: var(--accent);
+        font-family: var(--font);
+        font-size: clamp(0.69rem, 0.55rem + 0.24vw, 0.79rem);
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .tablet-set-goal-link:hover {
+        text-decoration: underline;
+    }
+    .tablet-tab-panel {
+        display: none;
+        flex-direction: column;
+        gap: clamp(0.55rem, 0.32rem + 0.55vw, 0.85rem);
+        min-width: 0;
+    }
+    .tablet-tab-panel.active {
+        display: flex;
+        flex: 1;
+        justify-content: space-between;
+    }
+    .tablet-energy-block {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.32rem, 0.2rem + 0.24vw, 0.44rem);
+        padding-bottom: clamp(0.52rem, 0.3rem + 0.45vw, 0.75rem);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .tablet-energy-meta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+    .tablet-energy-kicker {
+        font-size: clamp(0.61rem, 0.52rem + 0.16vw, 0.69rem);
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        color: rgba(248, 250, 252, 0.82);
+    }
+    .tablet-energy-val {
+        font-family: var(--font-mono);
+        font-size: clamp(0.7rem, 0.56rem + 0.24vw, 0.81rem);
+        font-weight: 700;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+    }
+    .tablet-energy-track {
+        width: 100%;
+        height: 9px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+    .tablet-energy-fill {
+        height: 100%;
+        min-width: 10px;
+        border-radius: 5px;
+        background: var(--accent);
+        box-shadow: 0 0 16px var(--accent-glow);
+        position: relative;
+        transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+    }
+    .tablet-energy-fill::after {
+        content: '';
+        position: absolute;
+        right: 1px;
+        top: 1px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+    }
+    .tablet-cat-section {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.36rem, 0.22rem + 0.26vw, 0.48rem);
+    }
+    #category-chips-tablet {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.32rem, 0.18rem + 0.28vw, 0.44rem);
+    }
+    #category-chips-tablet .cat-chip {
+        min-height: clamp(27px, 22px + 0.95vw, 32px) !important;
+        padding: clamp(0.22rem, 0.12rem + 0.22vw, 0.32rem) clamp(0.48rem, 0.26rem + 0.5vw, 0.7rem) !important;
+        font-size: clamp(0.68rem, 0.56rem + 0.2vw, 0.77rem) !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.10) !important;
+        color: #f8fafc !important;
+        border: 1px solid transparent !important;
+        font-weight: 600 !important;
+    }
+    #category-chips-tablet .cat-chip:hover {
+        background: rgba(255, 255, 255, 0.18) !important;
+    }
+    #category-chips-tablet .cat-chip.active {
+        background: var(--accent) !important;
+        color: oklch(14% 0.01 250) !important;
+        font-weight: 700 !important;
+        box-shadow: 0 6px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    }
+    #s-home > .home-signature-footer {
+        grid-column: 1 / -1;
+        grid-row: 5;
+        margin-top: 0.2rem !important;
+        padding-bottom: 0.25rem !important;
+    }
+}
+
+/* Mobile Android Launcher + Option-A Unified Compact Widget (<= 620px):
+   Floating typographic HUD stats, ONE fluid frosted widget tile, 3 Android squircle icons, open sky wallpaper */
+@media (max-width: 620px) {
     #s-home {
         display: flex !important;
         flex-direction: column !important;
@@ -7113,7 +7377,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     .quick-stats {
         order: 1;
         width: 100%;
-        max-width: min(336px, 100%) !important;
+        max-width: clamp(296px, 210px + 32vw, 410px) !important;
         margin: 0.5rem auto 0.55rem !important;
         padding: 0.15rem 0.25rem !important;
         background: transparent !important;
@@ -7123,10 +7387,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
         border: none !important;
     }
     .quick-stats .stat-value {
-        font-size: 1.18rem !important;
+        font-size: clamp(1.06rem, 0.88rem + 0.55vw, 1.32rem) !important;
     }
     .quick-stats .stat-label {
-        font-size: 0.62rem !important;
+        font-size: clamp(0.58rem, 0.52rem + 0.16vw, 0.68rem) !important;
     }
     /* Hide bulky multi-row desktop bars on compact mobile; Option-A mobile-hub-card unifies them cleanly */
     .home-atelier-grid {
@@ -7135,7 +7399,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     .activity-matrix-card {
         display: none !important;
         order: 3;
-        max-width: min(336px, 100%) !important;
+        max-width: clamp(296px, 210px + 32vw, 410px) !important;
         padding: 0.65rem 0.85rem !important;
         margin: 0 auto 0.65rem !important;
     }
@@ -7146,12 +7410,13 @@ html, body { max-width: 100%; overflow-x: hidden; }
         order: 2;
         display: flex !important;
         flex-direction: column;
-        gap: 0.6rem;
+        gap: clamp(0.45rem, 0.34rem + 0.35vw, 0.68rem);
         width: 100%;
-        max-width: min(336px, 100%);
+        max-width: clamp(296px, 210px + 32vw, 410px);
         margin: 0 auto 0.75rem;
-        padding: 0.72rem 0.85rem 0.65rem;
-        border-radius: 16px !important;
+        padding: clamp(0.62rem, 0.48rem + 0.4vw, 0.82rem) clamp(0.74rem, 0.54rem + 0.55vw, 0.98rem) clamp(0.56rem, 0.44rem + 0.35vw, 0.72rem);
+        border-radius: clamp(14px, 12px + 0.6vw, 18px) !important;
+        animation: focusrSurfaceEnter 240ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .mobile-hub-row {
         display: flex;
@@ -7273,7 +7538,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
         display: flex !important;
         align-items: flex-start !important;
         justify-content: center !important;
-        gap: clamp(1.1rem, 7cqi, 2rem) !important;
+        gap: clamp(1.05rem, 0.35rem + 4.4vw, 2.25rem) !important;
         margin-top: 0.25rem !important;
         margin-bottom: 0.35rem !important;
         padding: 0.2rem 0 !important;
@@ -7296,9 +7561,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
         box-shadow: none !important;
     }
     .mode-card .mode-icon {
-        width: 54px !important;
-        height: 54px !important;
-        border-radius: 16px !important;
+        width: clamp(48px, 39px + 3.4vw, 59px) !important;
+        height: clamp(48px, 39px + 3.4vw, 59px) !important;
+        border-radius: clamp(14px, 12px + 0.7vw, 18px) !important;
         background: linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, rgba(12, 16, 24, 0.46) 100%) !important;
         backdrop-filter: blur(20px) saturate(170%) !important;
         -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
@@ -7382,7 +7647,18 @@ html, body { max-width: 100%; overflow-x: hidden; }
     padding: 0.8rem 0.95rem !important;
     border-radius: 14px !important;
 }
+.cosmo-stage, #cosmo-stage {
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms ease;
+}
 @media (max-width: 1260px) {
+    .cosmo-stage, #cosmo-stage {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transform: translateY(10px) scale(0.96) !important;
+    }
+}
+@media (max-width: 1024px) {
     .cosmo-stage, #cosmo-stage {
         display: none !important;
     }

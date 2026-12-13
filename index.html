@@ -393,6 +393,51 @@
         <div class="mobile-cat-drawer" id="mobile-cat-drawer"></div>
     </div>
 
+    <!-- Layout 2 Tablet Split Studio Right Panel (621px–1024px) -->
+    <div class="tablet-studio-card glass" id="tablet-studio-card">
+        <div class="tablet-studio-header">
+            <div class="tablet-studio-tabs" role="tablist">
+                <button type="button" class="tablet-tab-btn active" id="tab-tablet-studio" role="tab" aria-selected="true" data-tablet-tab="studio">Category &amp; Energy</button>
+                <button type="button" class="tablet-tab-btn" id="tab-tablet-matrix" role="tab" aria-selected="false" data-tablet-tab="matrix">52-Week Matrix</button>
+            </div>
+            <button type="button" class="tablet-set-goal-link" id="btn-tablet-set-goal" title="Adjust daily focus goal">Set Goal</button>
+        </div>
+
+        <div class="tablet-tab-panel active" id="tablet-panel-studio" role="tabpanel">
+            <div class="tablet-energy-block">
+                <div class="tablet-energy-meta">
+                    <span class="tablet-energy-kicker">DAILY ENERGY</span>
+                    <span class="tablet-energy-val" id="tablet-energy-text">2h 00m Goal · 0%</span>
+                </div>
+                <div class="tablet-energy-track">
+                    <div class="tablet-energy-fill" id="tablet-energy-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="tablet-cat-section">
+                <span class="tablet-energy-kicker">DISCIPLINE</span>
+                <div class="category-chips" id="category-chips-tablet"></div>
+            </div>
+        </div>
+
+        <div class="tablet-tab-panel" id="tablet-panel-matrix" role="tabpanel">
+            <div class="matrix-grid-scroll-wrap">
+                <div class="matrix-grid" id="focus-activity-matrix-tablet"></div>
+            </div>
+            <div class="matrix-footer-stats">
+                <span id="matrix-total-logged-tablet">0 total hours logged</span>
+                <div class="matrix-legend">
+                    <span class="legend-lbl">Less</span>
+                    <span class="legend-box lvl-0"></span>
+                    <span class="legend-box lvl-1"></span>
+                    <span class="legend-box lvl-2"></span>
+                    <span class="legend-box lvl-3"></span>
+                    <span class="legend-box lvl-4"></span>
+                    <span class="legend-lbl">More</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 52-Week Focus Activity Matrix (Knowledge Worker Utility) -->
     <div class="activity-matrix-card glass" id="activity-matrix-card">
         <div class="matrix-card-header">
@@ -2934,11 +2979,13 @@ function renderCategoryChips() {
 
     if (categoryChipsHome) categoryChipsHome.innerHTML = fullHtml;
     if (categoryChipsSetup) categoryChipsSetup.innerHTML = fullHtml;
+    const tabletCatChips = $('category-chips-tablet');
+    if (tabletCatChips) tabletCatChips.innerHTML = fullHtml;
     const mobileCatDrawer = $('mobile-cat-drawer');
     if (mobileCatDrawer) mobileCatDrawer.innerHTML = fullHtml;
 
-    // Attach click listeners to category chips in home, setup, and mobile hub drawer
-    document.querySelectorAll('#category-chips-home .cat-chip, #category-chips-setup .cat-chip, #mobile-cat-drawer .cat-chip').forEach(btn => {
+    // Attach click listeners to category chips in home, setup, tablet studio, and mobile hub drawer
+    document.querySelectorAll('#category-chips-home .cat-chip, #category-chips-setup .cat-chip, #category-chips-tablet .cat-chip, #mobile-cat-drawer .cat-chip').forEach(btn => {
         if (btn.classList.contains('add-custom-cat-chip')) {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -4057,6 +4104,10 @@ function updateDailyTargetCard(todayMs) {
     const mFillEl = $('mobile-hub-progress-fill');
     if (mGoalEl) mGoalEl.textContent = `${fmtShort(todayMs)} / ${fmtShort(targetMs)}`;
     if (mFillEl) mFillEl.style.width = `${cappedPct}%`;
+    const tEnergyEl = $('tablet-energy-text');
+    const tFillEl = $('tablet-energy-fill');
+    if (tEnergyEl) tEnergyEl.textContent = `${fmtShort(targetMs)} Goal · ${pct}%`;
+    if (tFillEl) tFillEl.style.width = `${cappedPct}%`;
     if (remEl) {
         if (todayMs >= targetMs) {
             const extra = todayMs - targetMs;
@@ -9813,12 +9864,15 @@ function renderActivityMatrix() {
     }
 
     gridEl.innerHTML = html;
+    const tabletGridEl = document.getElementById('focus-activity-matrix-tablet');
+    if (tabletGridEl) tabletGridEl.innerHTML = html;
 
     const totalHours = (totalMinutes / 60).toFixed(1);
+    const totalSummary = `${totalHours} hrs logged across ${activeDays} active day${activeDays === 1 ? '' : 's'}`;
     const totalEl = document.getElementById('matrix-total-logged');
-    if (totalEl) {
-        totalEl.textContent = `${totalHours} hrs logged across ${activeDays} active day${activeDays === 1 ? '' : 's'}`;
-    }
+    if (totalEl) totalEl.textContent = totalSummary;
+    const tabletTotalEl = document.getElementById('matrix-total-logged-tablet');
+    if (tabletTotalEl) tabletTotalEl.textContent = totalSummary;
 }
 
 /* ── Obsidian Markdown Debrief Exporter ── */
@@ -12196,6 +12250,31 @@ function bootApplication() {
     const mobileSetGoalBtn = $('btn-mobile-set-goal');
     if (mobileSetGoalBtn) {
         mobileSetGoalBtn.addEventListener('click', () => {
+            openTargetModal();
+            soundClick();
+        });
+    }
+
+    // Layout 2 Tablet Tabbed Studio Controls
+    const tabletTabBtns = document.querySelectorAll('.tablet-tab-btn');
+    tabletTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tab = btn.dataset.tabletTab;
+            tabletTabBtns.forEach(b => {
+                const active = b === btn;
+                b.classList.toggle('active', active);
+                b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            const pStudio = $('tablet-panel-studio');
+            const pMatrix = $('tablet-panel-matrix');
+            if (pStudio) pStudio.classList.toggle('active', tab === 'studio');
+            if (pMatrix) pMatrix.classList.toggle('active', tab === 'matrix');
+            soundClick();
+        });
+    });
+    const tabletSetGoalBtn = $('btn-tablet-set-goal');
+    if (tabletSetGoalBtn) {
+        tabletSetGoalBtn.addEventListener('click', () => {
             openTargetModal();
             soundClick();
         });
